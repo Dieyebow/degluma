@@ -142,16 +142,25 @@ async function main() {
         title: "Des professionnels engagés.",
         subtitle: "Notre Équipe",
         description: "Une équipe passionnée, dédiée à l'écoute et au soutien de l'humain.",
-        expertsTitle: "Consultez nos spécialistes",
-        expertsSubtitle: "Réseau d'experts",
-        expertsDescription: "Sélectionnez le type d'expert dont vous avez besoin pour fixer un rendez-vous.",
         members: [
             { role: "Coordinateur", name: "Babacar Niass", image: "babacar-niass.jpeg" },
             { role: "Chargée de communication", name: "Dieynaba Touré", image: "dieynaba-toure.png" },
             { role: "Gestionnaire Administrative", name: "Olga Yolande", image: "olga-yolandei.png" },
             { role: "Chargé de la prise en charge", name: "Oumar Diamanka", image: "oumar-diamanka.png" },
             { role: "Conseiller en travail social / Resp. Recherche", name: "Mahamat Elhadj Birahim", image: "mahamat-elhadj-birahim.jpg" }
-        ],
+        ]
+      }
+    },
+    {
+      page: 'home',
+      name: 'experts',
+      type: 'Experts',
+      order: 42,
+      isActive: true,
+      content: {
+        expertsTitle: "Consultez nos spécialistes",
+        expertsSubtitle: "Réseau d'experts",
+        expertsDescription: "Sélectionnez le type d'expert dont vous avez besoin pour fixer un rendez-vous.",
         experts: [
             { title: "Psychologues", desc: "Soutien émotionnel et santé mentale.", icon: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6v6l4 2"/></svg>` },
             { title: "Médiateurs familiaux", desc: "Résolution de conflits et dialogue.", icon: `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>` },

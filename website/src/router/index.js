@@ -6,6 +6,7 @@ import AdminLogin from '../views/admin/Login.vue'
 import AdminDashboard from '../views/admin/Dashboard.vue'
 import AdminSections from '../views/admin/Sections.vue'
 import AdminMessages from '../views/admin/Messages.vue'
+import AdminExperts from '../views/admin/Experts.vue'
 
 const routes = [
   {
@@ -42,6 +43,11 @@ const routes = [
         path: 'messages',
         name: 'AdminMessages',
         component: AdminMessages
+      },
+      {
+        path: 'experts',
+        name: 'AdminExperts',
+        component: AdminExperts
       }
     ]
   }

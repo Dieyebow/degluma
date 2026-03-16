@@ -8,6 +8,7 @@ import RemoteSupport from '../components/RemoteSupport.vue'
 import About from '../components/About.vue'
 import Services from '../components/Services.vue'
 import Team from '../components/Team.vue'
+import Experts from '../components/Experts.vue'
 import Impact from '../components/Impact.vue'
 import ContactForm from '../components/ContactForm.vue'
 import Footer from '../components/Footer.vue'
@@ -17,6 +18,7 @@ const componentMap = {
   'Hero': Hero,
   'Impact': Impact,
   'Team': Team,
+  'Experts': Experts,
   'About': About,
   'Services': Services,
   'RemoteSupport': RemoteSupport,
@@ -95,6 +97,7 @@ const initIntersectionObserver = () => {
         <About />
         <Services />
         <Team />
+        <Experts />
         <Impact />
         <ContactForm />
       </template>

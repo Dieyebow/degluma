@@ -35,3 +35,12 @@ model ContactMessage {
   message   String   @db.Text
   createdAt DateTime @default(now())
 }
+
+model Expert {
+  id        Int      @id @default(autoincrement())
+  title     String
+  desc      String
+  icon      String   @db.Text
+  isEnabled Boolean  @default(true)
+  createdAt DateTime @default(now())
+}

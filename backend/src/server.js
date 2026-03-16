@@ -214,6 +214,77 @@ app.get('/api/contact', authenticateToken, async (req, res) => {
 });
 
 
+// --- EXPERTS CRUD API ---
+
+// Public: List all enabled experts
+app.get('/api/experts', async (req, res) => {
+  try {
+    const experts = await prisma.expert.findMany({
+      where: { isEnabled: true }
+    });
+    res.json(experts);
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to fetch experts' });
+  }
+});
+
+// Admin: List all experts
+app.get('/api/admin/experts', authenticateToken, async (req, res) => {
+  try {
+    const experts = await prisma.expert.findMany({
+      orderBy: { createdAt: 'desc' }
+    });
+    res.json(experts);
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to fetch experts' });
+  }
+});
+
+// Admin: Create Expert
+app.post('/api/admin/experts', authenticateToken, async (req, res) => {
+  try {
+    const { title, desc, icon, isEnabled } = req.body;
+    const expert = await prisma.expert.create({
+      data: {
+        title,
+        desc,
+        icon: icon || '',
+        isEnabled: isEnabled !== undefined ? isEnabled : true
+      }
+    });
+    res.json(expert);
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to create expert' });
+  }
+});
+
+// Admin: Update Expert
+app.put('/api/admin/experts/:id', authenticateToken, async (req, res) => {
+  try {
+    const id = parseInt(req.params.id, 10);
+    const { title, desc, icon, isEnabled } = req.body;
+    const expert = await prisma.expert.update({
+      where: { id },
+      data: { title, desc, icon, isEnabled }
+    });
+    res.json(expert);
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to update expert' });
+  }
+});
+
+// Admin: Delete Expert
+app.delete('/api/admin/experts/:id', authenticateToken, async (req, res) => {
+  try {
+    const id = parseInt(req.params.id, 10);
+    await prisma.expert.delete({ where: { id } });
+    res.json({ message: 'Expert deleted successfully' });
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to delete expert' });
+  }
+});
+
+
 // --- SERVE STATIC FRONTEND (VUE) ---
 const publicPath = path.join(__dirname, '../public');
 app.use(express.static(publicPath));

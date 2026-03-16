@@ -15,6 +15,18 @@ const editForm = ref({
   content: {}
 })
 
+const availableExperts = ref([])
+const selectedExpertId = ref('')
+
+const fetchAvailableExperts = async () => {
+  try {
+    const response = await axios.get('/api/admin/experts')
+    availableExperts.value = response.data
+  } catch (err) {
+    console.error("Failed to fetch available experts:", err)
+  }
+}
+
 const getImageUrl = (name) => {
   if (!name) return '';
   if (name.startsWith('http') || name.startsWith('/')) return name;
@@ -27,8 +39,34 @@ const addMember = () => {
 }
 
 const addExpert = () => {
+  if (!selectedExpertId.value) {
+    alert("Veuillez sélectionner un expert.");
+    return;
+  }
+  
+  const expert = availableExperts.value.find(e => e.id === parseInt(selectedExpertId.value, 10));
+  if (!expert) return;
+
   if (!editForm.value.content.experts) editForm.value.content.experts = [];
-  editForm.value.content.experts.push({ title: '', desc: '', icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/></svg>' });
+  
+  // Prevent duplicate adds
+  if (editForm.value.content.experts.some(e => e.id === expert.id || e.title === expert.title)) {
+      alert("Cet expert figure déjà dans la liste.");
+      return;
+  }
+
+  editForm.value.content.experts.push({
+    id: expert.id,
+    title: expert.title,
+    desc: expert.desc,
+    icon: expert.icon
+  });
+  
+  selectedExpertId.value = ''; // Reset
+}
+
+const removeExpert = (index) => {
+  editForm.value.content.experts.splice(index, 1);
 }
 
 const fetchSections = async () => {
@@ -138,12 +176,14 @@ const formatComponentType = (type) => {
     'Hero': 'En-tête Principal',
     'Impact': 'Statistiques & Impact',
     'Team': 'Équipe',
+    'Experts': 'Réseau d\'Experts',
   }
   return map[type] || type
 }
 
 onMounted(() => {
   fetchSections()
+  fetchAvailableExperts()
 })
 </script>
 
@@ -305,22 +345,6 @@ onMounted(() => {
               <label>Description</label>
               <textarea v-model="editForm.content.description" class="form-textarea" rows="2"></textarea>
             </div>
-            
-            <div class="sub-section-header" style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #eee;">
-              <h4>Configuration Bannière Réseau d'Experts</h4>
-            </div>
-            <div class="form-group">
-              <label>Titre Bannière Experts</label>
-              <input v-model="editForm.content.expertsTitle" class="form-input" />
-            </div>
-            <div class="form-group">
-              <label>Sous-titre Bannière Experts (Eyebrow)</label>
-              <input v-model="editForm.content.expertsSubtitle" class="form-input" />
-            </div>
-            <div class="form-group">
-              <label>Description Bannière Experts</label>
-              <textarea v-model="editForm.content.expertsDescription" class="form-textarea" rows="2"></textarea>
-            </div>
             <!-- Loop through members -->
             <h4>Membres de l'Équipe</h4>
             <div v-for="(member, index) in editForm.content.members" :key="'member-' + index" class="form-sub-item card-editor">
@@ -334,15 +358,65 @@ onMounted(() => {
               </div>
             </div>
             <button type="button" @click="addMember" class="btn-edit btn-sm" style="margin-bottom: 2rem;">+ Ajouter un membre</button>
+          </div>
 
-            <!-- Loop through experts -->
-            <h4>Réseaux d'Experts</h4>
-            <div v-for="(expert, index) in editForm.content.experts" :key="'expert-' + index" class="form-sub-item card-editor">
-              <h4>Expert {{ index + 1 }}</h4>
-              <input v-model="expert.title" placeholder="Titre (ex: Psychologues)" class="form-input" style="margin-bottom: 0.5rem" />
-              <textarea v-model="expert.desc" placeholder="Description courte" class="form-textarea" rows="2" style="margin-bottom: 0.5rem"></textarea>
+          <!-- Experts Section -->
+          <div v-else-if="section.type === 'Experts'" class="form-editor">
+            <div class="form-group">
+              <label>Titre Bannière Experts</label>
+              <input v-model="editForm.content.expertsTitle" class="form-input" />
             </div>
-            <button type="button" @click="addExpert" class="btn-edit btn-sm">+ Ajouter un expert</button>
+            <div class="form-group">
+              <label>Sous-titre Bannière Experts (Eyebrow)</label>
+              <input v-model="editForm.content.expertsSubtitle" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label>Description Bannière</label>
+              <textarea v-model="editForm.content.expertsDescription" class="form-textarea" rows="2"></textarea>
+            </div>
+            
+            <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #eee;">
+              <h4>Gestion des Experts Affichés</h4>
+              <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 1rem;">Sélectionnez les experts à faire défiler dans la bannière d'accueil.</p>
+              
+              <div class="experts-list-manager" style="margin-bottom: 1.5rem;">
+                <!-- Table for selected items -->
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 1.5rem;" v-if="editForm.content.experts && editForm.content.experts.length > 0">
+                  <thead style="background: #f8fafc; text-align: left;">
+                    <tr>
+                      <th style="padding: 0.75rem; font-size: 0.85rem;">Spécialité</th>
+                      <th style="padding: 0.75rem; text-align: right; font-size: 0.85rem;">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="(exp, index) in editForm.content.experts" :key="'sel-' + index" style="border-bottom: 1px solid #f1f5f9;">
+                      <td style="padding: 0.75rem;"><strong>{{ exp.title }}</strong></td>
+                      <td style="padding: 0.75rem; text-align: right;">
+                        <button type="button" @click="removeExpert(index)" style="background: #fee2e2; color: #ef4444; border: none; border-radius: 4px; padding: 0.25rem 0.5rem; cursor: pointer; font-size: 0.8rem; font-weight: 600;">
+                          Retirer
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div v-else style="padding: 1rem; background: #fffbeb; color: #d97706; border: 1px solid #fef3c7; border-radius: 8px; margin-bottom: 1.5rem; font-size: 0.9rem;">
+                  Aucun expert n'est sélectionné pour l'affichage actuellement.
+                </div>
+
+                <!-- Select Box to add more -->
+                <div class="add-expert-picker" style="display: flex; gap: 0.5rem;">
+                  <select v-model="selectedExpertId" style="flex-grow: 1; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; background: white; font-size: 0.95rem;">
+                    <option value="" disabled>-- Sélectionner un expert à ajouter --</option>
+                    <option v-for="expert in availableExperts" :key="expert.id" :value="expert.id">
+                      {{ expert.title }} {{ expert.isEnabled ? '' : '(Désactivé)' }}
+                    </option>
+                  </select>
+                  <button type="button" @click="addExpert" style="padding: 0.75rem 1.25rem; background: var(--color-primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                    Ajouter
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- About Section -->

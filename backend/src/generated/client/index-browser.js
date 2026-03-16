@@ -145,6 +145,15 @@ exports.Prisma.ContactMessageScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.ExpertScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  desc: 'desc',
+  icon: 'icon',
+  isEnabled: 'isEnabled',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -182,11 +191,18 @@ exports.Prisma.ContactMessageOrderByRelevanceFieldEnum = {
   message: 'message'
 };
 
+exports.Prisma.ExpertOrderByRelevanceFieldEnum = {
+  title: 'title',
+  desc: 'desc',
+  icon: 'icon'
+};
+
 
 exports.Prisma.ModelName = {
   User: 'User',
   Section: 'Section',
-  ContactMessage: 'ContactMessage'
+  ContactMessage: 'ContactMessage',
+  Expert: 'Expert'
 };
 
 /**

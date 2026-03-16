@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch, defineProps } from 'vue';
+import { ref, watch, defineProps, onMounted } from 'vue';
 import { store } from '../store';
 import axios from 'axios';
 
@@ -21,7 +21,10 @@ const formData = ref({
   name: '',
   initials: '',
   phone: '',
-  object: store.selectedExpert,
+  email: '',
+  object: 'Problème social',
+  otherObject: '',
+  expert: store.selectedExpert,
   contactPref: 'WhatsApp',
   description: '',
   honey: '' // Honeypot field for bots
@@ -29,12 +32,27 @@ const formData = ref({
 
 // Watch for changes in the global store to pre-fill the form
 watch(() => store.selectedExpert, (newVal) => {
-  formData.value.object = newVal;
+  formData.value.expert = newVal;
 });
 
 const loading = ref(false);
 const successMessage = ref('');
 const errorMessage = ref('');
+
+const dynExperts = ref([]);
+
+const fetchExperts = async () => {
+  try {
+    const response = await axios.get('/api/experts');
+    dynExperts.value = response.data;
+  } catch (err) {
+    console.error("Failed to load experts for select:", err);
+  }
+}
+
+onMounted(() => {
+  fetchExperts();
+});
 
 const handleSubmit = async () => {
   if (formData.value.honey) {
@@ -47,10 +65,14 @@ const handleSubmit = async () => {
   errorMessage.value = '';
   
   try {
+    const finalObject = formData.value.object === 'Autre' ? `Autre: ${formData.value.otherObject}` : formData.value.object;
+    const expertText = formData.value.expert ? `[Expert: ${formData.value.expert}]` : '';
+    const emailInfo = formData.value.contactPref === 'Email' ? ` (Email: ${formData.value.email})` : '';
+
     await axios.post('/api/contact', {
       name: formData.value.name || formData.value.initials || 'Anonyme',
-      email: formData.value.phone, // using phone as the primary contact 'email' placeholder in DB since schema expects email
-      message: `[${formData.value.object}] - ${formData.value.contactPref} - ${formData.value.description}`
+      email: formData.value.phone + emailInfo, // Append email info for admin visibility
+      message: `${expertText} [Objet: ${finalObject}] - Préf: ${formData.value.contactPref}\n\nDescription:\n${formData.value.description}`
     });
     
     successMessage.value = "Votre demande a été envoyée avec succès. Un conseiller vous contactera.";
@@ -166,24 +188,47 @@ const icons = {
                   <option value="Email">Email</option>
                 </select>
               </div>
+              
+              <!-- Conditional Email Input -->
+              <div class="form-group" v-if="formData.contactPref === 'Email'">
+                <label>Adresse Email*</label>
+                <input 
+                  type="email" 
+                  v-model="formData.email" 
+                  placeholder="votre@email.com"
+                  required
+                  class="form-input"
+                />
+              </div>
             </div>
 
             <div class="form-group">
-              <label>Objet de la demande / Expert souhaité</label>
+              <label>Objet de la demande</label>
               <select v-model="formData.object" class="form-select">
-                <optgroup label="Thématiques">
-                  <option>Problème social</option>
-                  <option>Souci personnel ou familial</option>
-                  <option>Stress, anxiété ou mal-être</option>
-                  <option>Autre</option>
-                </optgroup>
-                <optgroup label="Experts">
-                  <option>Psychologues</option>
-                  <option>Médiateurs familiaux</option>
-                  <option>Assistants sociaux</option>
-                  <option>Experts parentalité</option>
-                  <option>Spécialistes VBG</option>
-                </optgroup>
+                <option>Problème social</option>
+                <option>Souci personnel ou familial</option>
+                <option>Stress, anxiété ou mal-être</option>
+                <option value="Autre">Autre</option>
+              </select>
+            </div>
+
+            <!-- Condition for "Autre" -->
+            <div class="form-group" v-if="formData.object === 'Autre'">
+              <label>Précisez votre besoin*</label>
+              <input 
+                type="text" 
+                v-model="formData.otherObject" 
+                placeholder="Quel est votre besoin ?"
+                required
+                class="form-input"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Expert souhaité (Optionnel)</label>
+              <select v-model="formData.expert" class="form-select">
+                <option value="">-- Aucun expert en particulier --</option>
+                <option v-for="expert in dynExperts" :key="expert.id" :value="expert.title">{{ expert.title }}</option>
               </select>
             </div>
 

@@ -24,6 +24,9 @@ const handleLogout = () => {
         <router-link to="/admin/sections" class="nav-item" active-class="active">
           Pages & Contenu
         </router-link>
+        <router-link to="/admin/experts" class="nav-item" active-class="active">
+          Réseau d'experts
+        </router-link>
         <router-link to="/admin/messages" class="nav-item" active-class="active">
           Demandes de contact
         </router-link>

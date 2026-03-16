@@ -28,6 +28,11 @@ export type Section = $Result.DefaultSelection<Prisma.$SectionPayload>
  * 
  */
 export type ContactMessage = $Result.DefaultSelection<Prisma.$ContactMessagePayload>
+/**
+ * Model Expert
+ * 
+ */
+export type Expert = $Result.DefaultSelection<Prisma.$ExpertPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -176,6 +181,16 @@ export class PrismaClient<
     * ```
     */
   get contactMessage(): Prisma.ContactMessageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.expert`: Exposes CRUD operations for the **Expert** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Experts
+    * const experts = await prisma.expert.findMany()
+    * ```
+    */
+  get expert(): Prisma.ExpertDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -619,7 +634,8 @@ export namespace Prisma {
   export const ModelName: {
     User: 'User',
     Section: 'Section',
-    ContactMessage: 'ContactMessage'
+    ContactMessage: 'ContactMessage',
+    Expert: 'Expert'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -638,7 +654,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "section" | "contactMessage"
+      modelProps: "user" | "section" | "contactMessage" | "expert"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -840,6 +856,72 @@ export namespace Prisma {
           }
         }
       }
+      Expert: {
+        payload: Prisma.$ExpertPayload<ExtArgs>
+        fields: Prisma.ExpertFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ExpertFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpertPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ExpertFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpertPayload>
+          }
+          findFirst: {
+            args: Prisma.ExpertFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpertPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ExpertFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpertPayload>
+          }
+          findMany: {
+            args: Prisma.ExpertFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpertPayload>[]
+          }
+          create: {
+            args: Prisma.ExpertCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpertPayload>
+          }
+          createMany: {
+            args: Prisma.ExpertCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.ExpertDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpertPayload>
+          }
+          update: {
+            args: Prisma.ExpertUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpertPayload>
+          }
+          deleteMany: {
+            args: Prisma.ExpertDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ExpertUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ExpertUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpertPayload>
+          }
+          aggregate: {
+            args: Prisma.ExpertAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateExpert>
+          }
+          groupBy: {
+            args: Prisma.ExpertGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ExpertGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ExpertCountArgs<ExtArgs>
+            result: $Utils.Optional<ExpertCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -939,6 +1021,7 @@ export namespace Prisma {
     user?: UserOmit
     section?: SectionOmit
     contactMessage?: ContactMessageOmit
+    expert?: ExpertOmit
   }
 
   /* Types for Logging */
@@ -3768,6 +3851,933 @@ export namespace Prisma {
 
 
   /**
+   * Model Expert
+   */
+
+  export type AggregateExpert = {
+    _count: ExpertCountAggregateOutputType | null
+    _avg: ExpertAvgAggregateOutputType | null
+    _sum: ExpertSumAggregateOutputType | null
+    _min: ExpertMinAggregateOutputType | null
+    _max: ExpertMaxAggregateOutputType | null
+  }
+
+  export type ExpertAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type ExpertSumAggregateOutputType = {
+    id: number | null
+  }
+
+  export type ExpertMinAggregateOutputType = {
+    id: number | null
+    title: string | null
+    desc: string | null
+    icon: string | null
+    isEnabled: boolean | null
+    createdAt: Date | null
+  }
+
+  export type ExpertMaxAggregateOutputType = {
+    id: number | null
+    title: string | null
+    desc: string | null
+    icon: string | null
+    isEnabled: boolean | null
+    createdAt: Date | null
+  }
+
+  export type ExpertCountAggregateOutputType = {
+    id: number
+    title: number
+    desc: number
+    icon: number
+    isEnabled: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ExpertAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type ExpertSumAggregateInputType = {
+    id?: true
+  }
+
+  export type ExpertMinAggregateInputType = {
+    id?: true
+    title?: true
+    desc?: true
+    icon?: true
+    isEnabled?: true
+    createdAt?: true
+  }
+
+  export type ExpertMaxAggregateInputType = {
+    id?: true
+    title?: true
+    desc?: true
+    icon?: true
+    isEnabled?: true
+    createdAt?: true
+  }
+
+  export type ExpertCountAggregateInputType = {
+    id?: true
+    title?: true
+    desc?: true
+    icon?: true
+    isEnabled?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ExpertAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Expert to aggregate.
+     */
+    where?: ExpertWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Experts to fetch.
+     */
+    orderBy?: ExpertOrderByWithRelationInput | ExpertOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ExpertWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Experts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Experts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Experts
+    **/
+    _count?: true | ExpertCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ExpertAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ExpertSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ExpertMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ExpertMaxAggregateInputType
+  }
+
+  export type GetExpertAggregateType<T extends ExpertAggregateArgs> = {
+        [P in keyof T & keyof AggregateExpert]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateExpert[P]>
+      : GetScalarType<T[P], AggregateExpert[P]>
+  }
+
+
+
+
+  export type ExpertGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ExpertWhereInput
+    orderBy?: ExpertOrderByWithAggregationInput | ExpertOrderByWithAggregationInput[]
+    by: ExpertScalarFieldEnum[] | ExpertScalarFieldEnum
+    having?: ExpertScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ExpertCountAggregateInputType | true
+    _avg?: ExpertAvgAggregateInputType
+    _sum?: ExpertSumAggregateInputType
+    _min?: ExpertMinAggregateInputType
+    _max?: ExpertMaxAggregateInputType
+  }
+
+  export type ExpertGroupByOutputType = {
+    id: number
+    title: string
+    desc: string
+    icon: string
+    isEnabled: boolean
+    createdAt: Date
+    _count: ExpertCountAggregateOutputType | null
+    _avg: ExpertAvgAggregateOutputType | null
+    _sum: ExpertSumAggregateOutputType | null
+    _min: ExpertMinAggregateOutputType | null
+    _max: ExpertMaxAggregateOutputType | null
+  }
+
+  type GetExpertGroupByPayload<T extends ExpertGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ExpertGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ExpertGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ExpertGroupByOutputType[P]>
+            : GetScalarType<T[P], ExpertGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ExpertSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    desc?: boolean
+    icon?: boolean
+    isEnabled?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["expert"]>
+
+
+
+  export type ExpertSelectScalar = {
+    id?: boolean
+    title?: boolean
+    desc?: boolean
+    icon?: boolean
+    isEnabled?: boolean
+    createdAt?: boolean
+  }
+
+  export type ExpertOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "desc" | "icon" | "isEnabled" | "createdAt", ExtArgs["result"]["expert"]>
+
+  export type $ExpertPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Expert"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      title: string
+      desc: string
+      icon: string
+      isEnabled: boolean
+      createdAt: Date
+    }, ExtArgs["result"]["expert"]>
+    composites: {}
+  }
+
+  type ExpertGetPayload<S extends boolean | null | undefined | ExpertDefaultArgs> = $Result.GetResult<Prisma.$ExpertPayload, S>
+
+  type ExpertCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ExpertFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ExpertCountAggregateInputType | true
+    }
+
+  export interface ExpertDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Expert'], meta: { name: 'Expert' } }
+    /**
+     * Find zero or one Expert that matches the filter.
+     * @param {ExpertFindUniqueArgs} args - Arguments to find a Expert
+     * @example
+     * // Get one Expert
+     * const expert = await prisma.expert.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ExpertFindUniqueArgs>(args: SelectSubset<T, ExpertFindUniqueArgs<ExtArgs>>): Prisma__ExpertClient<$Result.GetResult<Prisma.$ExpertPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Expert that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ExpertFindUniqueOrThrowArgs} args - Arguments to find a Expert
+     * @example
+     * // Get one Expert
+     * const expert = await prisma.expert.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ExpertFindUniqueOrThrowArgs>(args: SelectSubset<T, ExpertFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ExpertClient<$Result.GetResult<Prisma.$ExpertPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Expert that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpertFindFirstArgs} args - Arguments to find a Expert
+     * @example
+     * // Get one Expert
+     * const expert = await prisma.expert.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ExpertFindFirstArgs>(args?: SelectSubset<T, ExpertFindFirstArgs<ExtArgs>>): Prisma__ExpertClient<$Result.GetResult<Prisma.$ExpertPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Expert that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpertFindFirstOrThrowArgs} args - Arguments to find a Expert
+     * @example
+     * // Get one Expert
+     * const expert = await prisma.expert.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ExpertFindFirstOrThrowArgs>(args?: SelectSubset<T, ExpertFindFirstOrThrowArgs<ExtArgs>>): Prisma__ExpertClient<$Result.GetResult<Prisma.$ExpertPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Experts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpertFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Experts
+     * const experts = await prisma.expert.findMany()
+     * 
+     * // Get first 10 Experts
+     * const experts = await prisma.expert.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const expertWithIdOnly = await prisma.expert.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ExpertFindManyArgs>(args?: SelectSubset<T, ExpertFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Expert.
+     * @param {ExpertCreateArgs} args - Arguments to create a Expert.
+     * @example
+     * // Create one Expert
+     * const Expert = await prisma.expert.create({
+     *   data: {
+     *     // ... data to create a Expert
+     *   }
+     * })
+     * 
+     */
+    create<T extends ExpertCreateArgs>(args: SelectSubset<T, ExpertCreateArgs<ExtArgs>>): Prisma__ExpertClient<$Result.GetResult<Prisma.$ExpertPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Experts.
+     * @param {ExpertCreateManyArgs} args - Arguments to create many Experts.
+     * @example
+     * // Create many Experts
+     * const expert = await prisma.expert.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ExpertCreateManyArgs>(args?: SelectSubset<T, ExpertCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Expert.
+     * @param {ExpertDeleteArgs} args - Arguments to delete one Expert.
+     * @example
+     * // Delete one Expert
+     * const Expert = await prisma.expert.delete({
+     *   where: {
+     *     // ... filter to delete one Expert
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ExpertDeleteArgs>(args: SelectSubset<T, ExpertDeleteArgs<ExtArgs>>): Prisma__ExpertClient<$Result.GetResult<Prisma.$ExpertPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Expert.
+     * @param {ExpertUpdateArgs} args - Arguments to update one Expert.
+     * @example
+     * // Update one Expert
+     * const expert = await prisma.expert.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ExpertUpdateArgs>(args: SelectSubset<T, ExpertUpdateArgs<ExtArgs>>): Prisma__ExpertClient<$Result.GetResult<Prisma.$ExpertPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Experts.
+     * @param {ExpertDeleteManyArgs} args - Arguments to filter Experts to delete.
+     * @example
+     * // Delete a few Experts
+     * const { count } = await prisma.expert.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ExpertDeleteManyArgs>(args?: SelectSubset<T, ExpertDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Experts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpertUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Experts
+     * const expert = await prisma.expert.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ExpertUpdateManyArgs>(args: SelectSubset<T, ExpertUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Expert.
+     * @param {ExpertUpsertArgs} args - Arguments to update or create a Expert.
+     * @example
+     * // Update or create a Expert
+     * const expert = await prisma.expert.upsert({
+     *   create: {
+     *     // ... data to create a Expert
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Expert we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ExpertUpsertArgs>(args: SelectSubset<T, ExpertUpsertArgs<ExtArgs>>): Prisma__ExpertClient<$Result.GetResult<Prisma.$ExpertPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Experts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpertCountArgs} args - Arguments to filter Experts to count.
+     * @example
+     * // Count the number of Experts
+     * const count = await prisma.expert.count({
+     *   where: {
+     *     // ... the filter for the Experts we want to count
+     *   }
+     * })
+    **/
+    count<T extends ExpertCountArgs>(
+      args?: Subset<T, ExpertCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ExpertCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Expert.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpertAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ExpertAggregateArgs>(args: Subset<T, ExpertAggregateArgs>): Prisma.PrismaPromise<GetExpertAggregateType<T>>
+
+    /**
+     * Group by Expert.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpertGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ExpertGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ExpertGroupByArgs['orderBy'] }
+        : { orderBy?: ExpertGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ExpertGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetExpertGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Expert model
+   */
+  readonly fields: ExpertFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Expert.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ExpertClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Expert model
+   */
+  interface ExpertFieldRefs {
+    readonly id: FieldRef<"Expert", 'Int'>
+    readonly title: FieldRef<"Expert", 'String'>
+    readonly desc: FieldRef<"Expert", 'String'>
+    readonly icon: FieldRef<"Expert", 'String'>
+    readonly isEnabled: FieldRef<"Expert", 'Boolean'>
+    readonly createdAt: FieldRef<"Expert", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Expert findUnique
+   */
+  export type ExpertFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Expert
+     */
+    select?: ExpertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Expert
+     */
+    omit?: ExpertOmit<ExtArgs> | null
+    /**
+     * Filter, which Expert to fetch.
+     */
+    where: ExpertWhereUniqueInput
+  }
+
+  /**
+   * Expert findUniqueOrThrow
+   */
+  export type ExpertFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Expert
+     */
+    select?: ExpertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Expert
+     */
+    omit?: ExpertOmit<ExtArgs> | null
+    /**
+     * Filter, which Expert to fetch.
+     */
+    where: ExpertWhereUniqueInput
+  }
+
+  /**
+   * Expert findFirst
+   */
+  export type ExpertFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Expert
+     */
+    select?: ExpertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Expert
+     */
+    omit?: ExpertOmit<ExtArgs> | null
+    /**
+     * Filter, which Expert to fetch.
+     */
+    where?: ExpertWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Experts to fetch.
+     */
+    orderBy?: ExpertOrderByWithRelationInput | ExpertOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Experts.
+     */
+    cursor?: ExpertWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Experts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Experts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Experts.
+     */
+    distinct?: ExpertScalarFieldEnum | ExpertScalarFieldEnum[]
+  }
+
+  /**
+   * Expert findFirstOrThrow
+   */
+  export type ExpertFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Expert
+     */
+    select?: ExpertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Expert
+     */
+    omit?: ExpertOmit<ExtArgs> | null
+    /**
+     * Filter, which Expert to fetch.
+     */
+    where?: ExpertWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Experts to fetch.
+     */
+    orderBy?: ExpertOrderByWithRelationInput | ExpertOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Experts.
+     */
+    cursor?: ExpertWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Experts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Experts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Experts.
+     */
+    distinct?: ExpertScalarFieldEnum | ExpertScalarFieldEnum[]
+  }
+
+  /**
+   * Expert findMany
+   */
+  export type ExpertFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Expert
+     */
+    select?: ExpertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Expert
+     */
+    omit?: ExpertOmit<ExtArgs> | null
+    /**
+     * Filter, which Experts to fetch.
+     */
+    where?: ExpertWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Experts to fetch.
+     */
+    orderBy?: ExpertOrderByWithRelationInput | ExpertOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Experts.
+     */
+    cursor?: ExpertWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Experts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Experts.
+     */
+    skip?: number
+    distinct?: ExpertScalarFieldEnum | ExpertScalarFieldEnum[]
+  }
+
+  /**
+   * Expert create
+   */
+  export type ExpertCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Expert
+     */
+    select?: ExpertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Expert
+     */
+    omit?: ExpertOmit<ExtArgs> | null
+    /**
+     * The data needed to create a Expert.
+     */
+    data: XOR<ExpertCreateInput, ExpertUncheckedCreateInput>
+  }
+
+  /**
+   * Expert createMany
+   */
+  export type ExpertCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Experts.
+     */
+    data: ExpertCreateManyInput | ExpertCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Expert update
+   */
+  export type ExpertUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Expert
+     */
+    select?: ExpertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Expert
+     */
+    omit?: ExpertOmit<ExtArgs> | null
+    /**
+     * The data needed to update a Expert.
+     */
+    data: XOR<ExpertUpdateInput, ExpertUncheckedUpdateInput>
+    /**
+     * Choose, which Expert to update.
+     */
+    where: ExpertWhereUniqueInput
+  }
+
+  /**
+   * Expert updateMany
+   */
+  export type ExpertUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Experts.
+     */
+    data: XOR<ExpertUpdateManyMutationInput, ExpertUncheckedUpdateManyInput>
+    /**
+     * Filter which Experts to update
+     */
+    where?: ExpertWhereInput
+    /**
+     * Limit how many Experts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Expert upsert
+   */
+  export type ExpertUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Expert
+     */
+    select?: ExpertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Expert
+     */
+    omit?: ExpertOmit<ExtArgs> | null
+    /**
+     * The filter to search for the Expert to update in case it exists.
+     */
+    where: ExpertWhereUniqueInput
+    /**
+     * In case the Expert found by the `where` argument doesn't exist, create a new Expert with this data.
+     */
+    create: XOR<ExpertCreateInput, ExpertUncheckedCreateInput>
+    /**
+     * In case the Expert was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ExpertUpdateInput, ExpertUncheckedUpdateInput>
+  }
+
+  /**
+   * Expert delete
+   */
+  export type ExpertDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Expert
+     */
+    select?: ExpertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Expert
+     */
+    omit?: ExpertOmit<ExtArgs> | null
+    /**
+     * Filter which Expert to delete.
+     */
+    where: ExpertWhereUniqueInput
+  }
+
+  /**
+   * Expert deleteMany
+   */
+  export type ExpertDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Experts to delete
+     */
+    where?: ExpertWhereInput
+    /**
+     * Limit how many Experts to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Expert without action
+   */
+  export type ExpertDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Expert
+     */
+    select?: ExpertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Expert
+     */
+    omit?: ExpertOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -3812,6 +4822,18 @@ export namespace Prisma {
   };
 
   export type ContactMessageScalarFieldEnum = (typeof ContactMessageScalarFieldEnum)[keyof typeof ContactMessageScalarFieldEnum]
+
+
+  export const ExpertScalarFieldEnum: {
+    id: 'id',
+    title: 'title',
+    desc: 'desc',
+    icon: 'icon',
+    isEnabled: 'isEnabled',
+    createdAt: 'createdAt'
+  };
+
+  export type ExpertScalarFieldEnum = (typeof ExpertScalarFieldEnum)[keyof typeof ExpertScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -3870,6 +4892,15 @@ export namespace Prisma {
   };
 
   export type ContactMessageOrderByRelevanceFieldEnum = (typeof ContactMessageOrderByRelevanceFieldEnum)[keyof typeof ContactMessageOrderByRelevanceFieldEnum]
+
+
+  export const ExpertOrderByRelevanceFieldEnum: {
+    title: 'title',
+    desc: 'desc',
+    icon: 'icon'
+  };
+
+  export type ExpertOrderByRelevanceFieldEnum = (typeof ExpertOrderByRelevanceFieldEnum)[keyof typeof ExpertOrderByRelevanceFieldEnum]
 
 
   /**
@@ -4094,6 +5125,66 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"ContactMessage"> | Date | string
   }
 
+  export type ExpertWhereInput = {
+    AND?: ExpertWhereInput | ExpertWhereInput[]
+    OR?: ExpertWhereInput[]
+    NOT?: ExpertWhereInput | ExpertWhereInput[]
+    id?: IntFilter<"Expert"> | number
+    title?: StringFilter<"Expert"> | string
+    desc?: StringFilter<"Expert"> | string
+    icon?: StringFilter<"Expert"> | string
+    isEnabled?: BoolFilter<"Expert"> | boolean
+    createdAt?: DateTimeFilter<"Expert"> | Date | string
+  }
+
+  export type ExpertOrderByWithRelationInput = {
+    id?: SortOrder
+    title?: SortOrder
+    desc?: SortOrder
+    icon?: SortOrder
+    isEnabled?: SortOrder
+    createdAt?: SortOrder
+    _relevance?: ExpertOrderByRelevanceInput
+  }
+
+  export type ExpertWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: ExpertWhereInput | ExpertWhereInput[]
+    OR?: ExpertWhereInput[]
+    NOT?: ExpertWhereInput | ExpertWhereInput[]
+    title?: StringFilter<"Expert"> | string
+    desc?: StringFilter<"Expert"> | string
+    icon?: StringFilter<"Expert"> | string
+    isEnabled?: BoolFilter<"Expert"> | boolean
+    createdAt?: DateTimeFilter<"Expert"> | Date | string
+  }, "id">
+
+  export type ExpertOrderByWithAggregationInput = {
+    id?: SortOrder
+    title?: SortOrder
+    desc?: SortOrder
+    icon?: SortOrder
+    isEnabled?: SortOrder
+    createdAt?: SortOrder
+    _count?: ExpertCountOrderByAggregateInput
+    _avg?: ExpertAvgOrderByAggregateInput
+    _max?: ExpertMaxOrderByAggregateInput
+    _min?: ExpertMinOrderByAggregateInput
+    _sum?: ExpertSumOrderByAggregateInput
+  }
+
+  export type ExpertScalarWhereWithAggregatesInput = {
+    AND?: ExpertScalarWhereWithAggregatesInput | ExpertScalarWhereWithAggregatesInput[]
+    OR?: ExpertScalarWhereWithAggregatesInput[]
+    NOT?: ExpertScalarWhereWithAggregatesInput | ExpertScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Expert"> | number
+    title?: StringWithAggregatesFilter<"Expert"> | string
+    desc?: StringWithAggregatesFilter<"Expert"> | string
+    icon?: StringWithAggregatesFilter<"Expert"> | string
+    isEnabled?: BoolWithAggregatesFilter<"Expert"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"Expert"> | Date | string
+  }
+
   export type UserCreateInput = {
     email: string
     password: string
@@ -4250,6 +5341,66 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     message?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpertCreateInput = {
+    title: string
+    desc: string
+    icon: string
+    isEnabled?: boolean
+    createdAt?: Date | string
+  }
+
+  export type ExpertUncheckedCreateInput = {
+    id?: number
+    title: string
+    desc: string
+    icon: string
+    isEnabled?: boolean
+    createdAt?: Date | string
+  }
+
+  export type ExpertUpdateInput = {
+    title?: StringFieldUpdateOperationsInput | string
+    desc?: StringFieldUpdateOperationsInput | string
+    icon?: StringFieldUpdateOperationsInput | string
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpertUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
+    desc?: StringFieldUpdateOperationsInput | string
+    icon?: StringFieldUpdateOperationsInput | string
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpertCreateManyInput = {
+    id?: number
+    title: string
+    desc: string
+    icon: string
+    isEnabled?: boolean
+    createdAt?: Date | string
+  }
+
+  export type ExpertUpdateManyMutationInput = {
+    title?: StringFieldUpdateOperationsInput | string
+    desc?: StringFieldUpdateOperationsInput | string
+    icon?: StringFieldUpdateOperationsInput | string
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpertUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
+    desc?: StringFieldUpdateOperationsInput | string
+    icon?: StringFieldUpdateOperationsInput | string
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -4512,6 +5663,47 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type ExpertOrderByRelevanceInput = {
+    fields: ExpertOrderByRelevanceFieldEnum | ExpertOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type ExpertCountOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    desc?: SortOrder
+    icon?: SortOrder
+    isEnabled?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ExpertAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type ExpertMaxOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    desc?: SortOrder
+    icon?: SortOrder
+    isEnabled?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ExpertMinOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    desc?: SortOrder
+    icon?: SortOrder
+    isEnabled?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ExpertSumOrderByAggregateInput = {
+    id?: SortOrder
   }
 
   export type StringFieldUpdateOperationsInput = {
